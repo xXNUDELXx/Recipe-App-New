@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body style="font-family: Arial, sans-serif; margin: 0; padding: 0; box-sizing: border-box;">
+   <header class="recipe-header">
+    <a href="{{ url_for('serve_home') }}" class="recipe-logo">
+    <span class="icon">🍽️</span>
+    <span class="text">Recipe App</span>
+</a>
+
+
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <form method="POST" action="index">
+            <input type="text" name="search_query" placeholder="Search for recipes..." class="search-input">
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <a href="{{ url_for('serve_home') }}" class="recipe-home-btn">Home</a>
+        <a href="{{ url_for('serve_about') }}" class="recipe-home-btn">About Us</a>
+    </div>
+</header>
+
+
+    <div class="recipe-list" >
+        {% if recipes %}
+            {% for recipe in recipes %}
+                <div class="recipe-card" style="border: 1px solid #ddd; padding: 10px; width: 300px; text-align: center;">
+                    {% if recipe.image %}
+                        <img src="{{ recipe.image }}" alt="{{ recipe.title }}" style="width: 100%; height: auto;">
+                    {% endif %}
+                    <h3 style="margin: 10px 0;">{{ recipe.title }}</h3>
+                    <a href="/recipe/{{ recipe.id }}" class="btn">View Recipe</a>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center;">No recipes found.</p>
+        {% endif %}
+    </div>
+    <style>
+        button:hover{opacity: 0.6;}
+        button:active {opacity: 0.3;}
+    </style>
+  <footer class="modern-footer">
+    <div class="footer-container">
+
+        <div class="footer-left">
+            <h2>Recipe App</h2>
+            <p>Discover recipes, explore flavors, and cook with passion.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>@ Kevin,Bryan,Aristotle</p>
+    </div>
+</footer>
+
+
+    <!-- Modal Background -->
+<div id="recipeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+
+        <h2 id="modal-title"></h2>
+        <img id="modal-image" style="width: 100%; border-radius: 10px; margin-bottom: 15px;">
+        <p id="modal-summary"></p>
+    </div>
+</div>
+</body>
+</html>
